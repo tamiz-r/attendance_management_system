@@ -11,7 +11,7 @@ const Layout: React.FC<Props> = ({ children, title }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="relative flex min-h-screen bg-gray-50 dark:bg-gray-950 overflow-hidden">
+    <div className="relative flex h-screen bg-gray-50 dark:bg-gray-950 overflow-hidden">
       {/* Ambient animated background (decorative, doesn't affect layout/scroll) */}
       <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
         <div className="bg-blob top-[-8rem] left-[-6rem] h-72 w-72 md:h-96 md:w-96 bg-indigo-400/10 dark:bg-indigo-600/10 animate-blob-float-slow" />
@@ -29,9 +29,9 @@ const Layout: React.FC<Props> = ({ children, title }) => {
         />
       )}
 
-      <div className="relative flex flex-1 flex-col min-w-0">
+      <div className="relative flex flex-1 flex-col min-w-0 h-screen overflow-hidden">
         <Navbar title={title} onMenuClick={() => setMobileOpen(true)} />
-        <main className="flex-1 p-4 md:p-6 overflow-auto animate-fade-in">
+        <main className="flex-1 p-4 md:p-6 overflow-y-auto animate-fade-in">
           {children}
         </main>
       </div>

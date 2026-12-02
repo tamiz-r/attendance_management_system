@@ -134,7 +134,6 @@ const TeacherAttendancePage: React.FC = () => {
                 <input
                   type="date"
                   value={selectedDate}
-                  max={today()}
                   onChange={e => setSelectedDate(e.target.value)}
                   className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-2 text-sm text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-indigo-500"
                 />

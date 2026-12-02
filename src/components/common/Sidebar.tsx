@@ -68,7 +68,7 @@ const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, setMobileOpen }) => {
     <aside
       className={clsx(
         'flex flex-col h-screen glass-surface border-r border-gray-200 dark:border-gray-800 transition-all duration-300 shadow-xl',
-        'fixed inset-y-0 left-0 z-50 md:sticky md:translate-x-0',
+        'fixed inset-y-0 left-0 z-50 md:sticky md:translate-x-0 top-0',
         mobileOpen ? 'translate-x-0' : '-translate-x-full',
         collapsed ? 'w-16' : 'w-64'
       )}

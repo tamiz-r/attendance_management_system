@@ -8,7 +8,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { getDoc, doc } from 'firebase/firestore';
 import { db } from '../../firebase/config';
 import { getStudentsByClass, getStudentAttendanceByDate, submitStudentAttendance } from '../../firebase/firestore';
-import { today, formatDate } from '../../utils/dateUtils';
+import { today } from '../../utils/dateUtils';
 import type { Teacher, Student, AttendanceStatus } from '../../types';
 import clsx from 'clsx';
 
@@ -47,7 +47,7 @@ const MarkAttendancePage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
-  const selectedDate = today();
+  const [selectedDate, setSelectedDate] = useState(today());
 
   useEffect(() => {
     if (!user) return;
@@ -60,7 +60,7 @@ const MarkAttendancePage: React.FC = () => {
   useEffect(() => {
     if (!selectedClass) return;
     loadClassData();
-  }, [selectedClass]);
+  }, [selectedClass, selectedDate]);
 
   const loadClassData = async () => {
     setLoading(true);
@@ -98,11 +98,6 @@ const MarkAttendancePage: React.FC = () => {
 
   const handleSubmit = async () => {
     if (!selectedClass || !user) return;
-    const isToday = selectedDate === today();
-    if (!isToday && existingRecord) {
-      toast.error('Historical records cannot be edited');
-      return;
-    }
 
     setSaving(true);
     const [cls, section] = selectedClass.split('-');
@@ -134,9 +129,12 @@ const MarkAttendancePage: React.FC = () => {
         <div className="flex flex-wrap gap-3 items-end">
           <div>
             <label className="block text-xs text-gray-500 mb-1">Date</label>
-            <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-2 text-sm text-gray-700 dark:text-gray-300">
-              {formatDate(selectedDate)} (Today)
-            </div>
+            <input
+              type="date"
+              value={selectedDate}
+              onChange={e => setSelectedDate(e.target.value)}
+              className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-2 text-sm text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-indigo-500"
+            />
           </div>
           <div>
             <label className="block text-xs text-gray-500 mb-1">Class</label>
@@ -156,7 +154,7 @@ const MarkAttendancePage: React.FC = () => {
         {existingRecord && (
           <div className="flex items-center gap-2 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 px-4 py-3 text-sm text-amber-700 dark:text-amber-400">
             <AlertCircle size={16} />
-            Attendance already submitted. You can edit it (same-day only).
+            Attendance already submitted. You can edit it.
           </div>
         )}
 
